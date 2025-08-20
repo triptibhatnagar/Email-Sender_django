@@ -1,0 +1,23 @@
+{% load static %}
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <title>Send Email</title>
+  <link rel="stylesheet" href="{% static 'email_app/style.css' %}">
+</head>
+<body>
+  <div class="form-container">
+    <h2>Send an Email</h2>
+
+    {% if success %}<p class="ok">{{ success }}</p>{% endif %}
+    {% if error %}<p class="err">{{ error }}</p>{% endif %}
+
+    <form method="post" enctype="multipart/form-data">
+      {% csrf_token %}
+      {{ form.as_p }}
+      <button type="submit">Send</button>
+    </form>
+  </div>
+</body>
+</html>
