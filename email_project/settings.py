@@ -130,6 +130,6 @@ EMAIL_HOST = 'smtp.gmail.com'
 EMAIL_PORT = 587
 EMAIL_USE_TLS = True
 
-EMAIL_HOST_USER = 'bhatnagartripti2727@gmail.com'
-EMAIL_HOST_PASSWORD = 'fuehlnoiozkuarij'  # app password
+EMAIL_HOST_USER = 'user@example.com'
+EMAIL_HOST_PASSWORD = 'abcxyz'  # app password
 DEFAULT_FROM_EMAIL = EMAIL_HOST_USER

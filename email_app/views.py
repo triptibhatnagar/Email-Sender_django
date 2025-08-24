@@ -31,7 +31,7 @@ def send_email_view(request):
                     email.attach(attachment.name, attachment.read(), attachment.content_type)
 
                 email.send()
-                success = f"Email successfully sent to: {', '.join(to_list)} ✅"
+                success = f"Email successfully sent to: {', '.join(to_list)}"
             except Exception as e:
                 error = f"Failed to send email: {e}"
         else:

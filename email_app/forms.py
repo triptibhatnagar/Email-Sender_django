@@ -1,5 +1,4 @@
 from django import forms
-import dns.resolver
 
 class EmailForm(forms.Form):
     recipients = forms.CharField(
@@ -10,7 +9,7 @@ class EmailForm(forms.Form):
     message = forms.CharField(widget=forms.Textarea)
     attachment = forms.FileField(required=False)
 
-    # Validate email format + domain
+    # Validate email format
     def clean_recipients(self):
         data = self.cleaned_data['recipients']
         emails = [email.strip() for email in data.split(',') if email.strip()]
@@ -20,11 +19,4 @@ class EmailForm(forms.Form):
                 forms.EmailField().clean(email)
             except forms.ValidationError:
                 raise forms.ValidationError(f"Invalid email format: {email}")
-
-            # Check domain existence
-            domain = email.split('@')[1]
-            try:
-                dns.resolver.resolve(domain, 'MX')
-            except Exception:
-                raise forms.ValidationError(f"Email domain does not exist: {domain}")
         return data
